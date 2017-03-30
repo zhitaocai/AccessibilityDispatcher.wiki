@@ -8,7 +8,7 @@
 * 暂时只支持Android 原生 4.4.4系统
 * 目前只支持第一页创建/更新一个VPN
 
-### TODO
+## TODO
 
 * [ ] 目前只能一页，还没有考虑列表很长的情况，后续考虑滚动处理多页情况
 * [ ] 支持一次输入多个VPN创建/修改
@@ -16,6 +16,8 @@
 ## USAGE
 
 ### 完成基本配置
+
+* [基本配置教程](https://github.com/zhitaocai/AccessibilityDispatcher/wiki/%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE)
 
 <a name="create-pptp" id="create-pptp"></a>
 ### 自动创建一个PPTP
