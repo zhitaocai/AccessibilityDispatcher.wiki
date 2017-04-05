@@ -1,6 +1,8 @@
 ## 最终效果
 
-![](https://github.com/zhitaocai/AccessibilityDispatcher/blob/master/static/gif/auto_turn_on_unknown_sources.gif) ![](https://github.com/zhitaocai/AccessibilityDispatcher/blob/master/static/gif/auto_turn_off_unknown_sources.gif)
+![](https://github.com/zhitaocai/AccessibilityDispatcher/blob/master/static/gif/auto_install_apk_untill_finish.gif) ![](https://github.com/zhitaocai/AccessibilityDispatcher/blob/master/static/gif/auto_install_apk_untill_open.gif)
+
+![](https://github.com/zhitaocai/AccessibilityDispatcher/blob/master/static/gif/auto_uninstall_apk.gif) ![](https://github.com/zhitaocai/AccessibilityDispatcher/blob/master/static/gif/auto_uninstall_apk_reject.gif)
 
 ## FEATURE
 
