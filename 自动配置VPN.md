@@ -25,30 +25,32 @@
 ```java
 protected void createPPTP() {
 	// 在打开VPN界面之前，设置我们需要自动操作的内容
-	VpnHelper.getInstance()
-	
-	         // 创建一个新的或者更新现有的一个PPTP连接
-	         .setTarget(new VpnTarget.Builder().setVpnName("PPTP VPN Demo")
-	                                           .setAction(VpnTarget.ACTION_CREATE_VPN_CONFIG |
-	                                                      VpnTarget.ACTION_UPDATE_VPN_CONFIG |
-	                                                      VpnTarget.ACTION_INPUT_USER_CONFIG)
-	                                           .setVpnType(VpnTarget.VpnType.PPTP)
-	                                           .setVpnServerAddr("1.2.3.4")
-	                                           .setDnsSearchDomain("8.8.8.8")
-	                                           .setDnsServers("8.8.8.8")
-	                                           .setForwardingRoutes("10.0.0.0/8")
-	                                           .setUserName("username")
-	                                           .setPassword("password")
-	                                           .setSaveAccountInfo(true)
-	                                           .build())
-	         // 设置VPN回调过程中的监听Listener，这里详细列可能会比较长，就不列了，demo里面有
-	         .setCallBack(new OnVpnCallBack() {...})
-		     
-	         // 设置是否自动操作
-	         .setEnable(true)
-	
-	         // 将本次设置的内容加入到辅助功能服务，不然你只是在瞎逼逼
-	         .active();
+	AccessibilityHelper
+         .vpnHelper()
+
+         // 创建一个新的或者更新现有的一个PPTP连接
+         .setTarget(new VpnTarget.Builder()
+                       .setVpnName("PPTP VPN Demo")
+                       .setAction(VpnTarget.ACTION_CREATE_VPN_CONFIG |
+                                  VpnTarget.ACTION_UPDATE_VPN_CONFIG |
+                                  VpnTarget.ACTION_INPUT_USER_CONFIG)
+                       .setVpnType(VpnTarget.VpnType.PPTP)
+                       .setVpnServerAddr("1.2.3.4")
+                       .setDnsSearchDomain("8.8.8.8")
+                       .setDnsServers("8.8.8.8")
+                       .setForwardingRoutes("10.0.0.0/8")
+                       .setUserName("username")
+                       .setPassword("password")
+                       .setSaveAccountInfo(true)
+                       .build())
+         // 设置VPN回调过程中的监听Listener，这里详细列可能会比较长，就不列了，demo里面有
+         .setCallBack(new OnVpnCallBack() {...})
+	     
+         // 设置是否自动操作
+         .setEnable(true)
+
+         // 将本次设置的内容加入到辅助功能服务，不然你只是在瞎逼逼
+         .active();
 	
 	Intent intent;
 	if (Build.VERSION.SDK_INT > Build.VERSION_CODES.N) {
@@ -68,7 +70,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 		
 		// 不管配置是否成功，建议都取消自动配置，这样子，如果用户自己从设置中打开VPN配置的话，我们的自动点击程序就不会影响到用户的操作了
 		//if (resultCode == RESULT_OK) { }
-		VpnHelper.getInstance().reset().active();
+		AccessibilityHelper.vpnHelper().reset().active();
 		break;
 	default:
 		break;
@@ -84,34 +86,36 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 
 // 在打开VPN界面之前，设置我们需要自动操作的内容
-VpnHelper.getInstance()
+AccessibilityHelper
+     .vpnHelper()
 
-         // 创建一个新的或者更新现有的一个L2TP连接
-         .setTarget(new VpnTarget.Builder().setVpnName("L2TP VPN Demo")
-                                           .setAction(VpnTarget.ACTION_CREATE_VPN_CONFIG |
-                                                      VpnTarget.ACTION_UPDATE_VPN_CONFIG |
-                                                      VpnTarget.ACTION_INPUT_USER_CONFIG)
-                                           .setVpnType(VpnTarget.VpnType.L2TP_IPSec_PSK)
-                                           .setVpnServerAddr("1.2.3.4")
-                                           .setL2TPSecret("L2TPSecret-test")
-                                           .setIPSecIdentifier("IPSecIdentifier-test")
-                                           .setIPSecPreSharedKey("IPSecPreSharedKey-test")
-                                           .setDnsSearchDomain("8.8.8.8")
-                                           .setDnsServers("8.8.8.8")
-                                           .setForwardingRoutes("10.0.0.0/8")
-                                           .setUserName("username")
-                                           .setPassword("password")
-                                           .setSaveAccountInfo(true)
-                                           .build())
+     // 创建一个新的或者更新现有的一个L2TP连接
+     .setTarget(new VpnTarget.Builder()
+                   .setVpnName("L2TP VPN Demo")
+                   .setAction(VpnTarget.ACTION_CREATE_VPN_CONFIG |
+                              VpnTarget.ACTION_UPDATE_VPN_CONFIG |
+                              VpnTarget.ACTION_INPUT_USER_CONFIG)
+                   .setVpnType(VpnTarget.VpnType.L2TP_IPSec_PSK)
+                   .setVpnServerAddr("1.2.3.4")
+                   .setL2TPSecret("L2TPSecret-test")
+                   .setIPSecIdentifier("IPSecIdentifier-test")
+                   .setIPSecPreSharedKey("IPSecPreSharedKey-test")
+                   .setDnsSearchDomain("8.8.8.8")
+                   .setDnsServers("8.8.8.8")
+                   .setForwardingRoutes("10.0.0.0/8")
+                   .setUserName("username")
+                   .setPassword("password")
+                   .setSaveAccountInfo(true)
+                   .build())
 
-         // 设置VPN回调过程中的监听Adapter(相比起listener，adapter可以实现你感兴趣的回调而不用全部实现所有接口)
-         .setCallBack(new OnVpnCallBackAdapter() {...})
+     // 设置VPN回调过程中的监听Adapter(相比起listener，adapter可以实现你感兴趣的回调而不用全部实现所有接口)
+     .setCallBack(new OnVpnCallBackAdapter() {...})
 
-         // 设置是否自动操作
-         .setEnable(true)
+     // 设置是否自动操作
+     .setEnable(true)
 
-         // 将本次设置的内容加入到辅助功能服务，不然你只是在瞎逼逼
-         .active();
+     // 将本次设置的内容加入到辅助功能服务，不然你只是在瞎逼逼
+     .active();
 ```
 
 
